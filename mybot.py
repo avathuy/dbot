@@ -5,15 +5,18 @@ import os
 
 # Load environment variables from .env file
 load_dotenv()
-OPENAI_KEY = os.getenv('OPENAI_KEY')
+OPENROUTER_KEY = os.getenv("OPENROUTER_KEY")
 DISCORD_TOKEN = os.getenv('TOKEN')
 
 # Initialize the OpenAI client
-openai_client = OpenAI(api_key=OPENAI_KEY)
+openai_client = OpenAI(
+    base_url="https://openrouter.ai/api/v1",
+    api_key=OPENROUTER_KEY,
+)
 
 def call_openai(question):
     completion = openai_client.chat.completions.create(
-        model="gpt-4o",
+        model="openrouter/free",
         messages=[
              {
                  "role": "user",
